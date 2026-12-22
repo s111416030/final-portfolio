@@ -1,0 +1,239 @@
+:root {
+    color-scheme: light;
+    --bs-body-color: #263747;
+    --bs-body-color-rgb: 38, 55, 71;
+    --bs-body-bg: #f4f7fa;
+    --bs-body-bg-rgb: 244, 247, 250;
+    --bs-emphasis-color: #183a59;
+    --bs-secondary-color: #65788a;
+    --bs-secondary-bg: #eaf1f6;
+    --bs-tertiary-bg: #f8fbfd;
+    --bs-border-color: #d8e2ea;
+    --bs-light-rgb: 237, 244, 249;
+    --bs-dark-rgb: 31, 66, 96;
+    --page-accent: #3977a8;
+    --page-navy: #1f4260;
+    --page-shadow: 0 8px 24px rgb(31 66 96 / 8%);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    line-height: 1.75;
+}
+
+.navbar.bg-dark {
+    background-color: var(--page-navy) !important;
+    box-shadow: 0 2px 12px rgb(31 66 96 / 15%);
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.nav-link {
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: #b9e2ff !important;
+}
+
+main.container {
+    max-width: 1080px;
+}
+
+main > section {
+    padding: 1.5rem;
+    background-color: #fff;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1rem;
+    box-shadow: var(--page-shadow);
+}
+
+section h1,
+section h2 {
+    color: var(--page-navy);
+}
+
+section > h2 {
+    padding-left: 0.75rem;
+    border-left: 5px solid var(--page-accent);
+}
+
+#about img {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin-inline: auto;
+    border: 5px solid #fff;
+    box-shadow: var(--page-shadow);
+}
+
+.card {
+    height: 100%;
+    border-color: var(--bs-border-color);
+    border-radius: 0.85rem;
+    box-shadow: 0 4px 14px rgb(31 66 96 / 6%);
+}
+
+#portfolio .card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#portfolio .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--page-shadow);
+}
+
+#portfolio .card button {
+    border-radius: inherit;
+}
+
+#interestCarousel {
+    overflow: hidden;
+    border: 1px solid var(--bs-border-color);
+}
+
+#interestCarousel .carousel-item button {
+    min-height: 180px;
+    white-space: normal;
+}
+
+#interestCarousel .carousel-indicators {
+    margin-bottom: 0.5rem;
+}
+
+.table {
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-border-color: var(--bs-border-color);
+    --bs-table-striped-bg: #f0f6fa;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.table-dark {
+    --bs-table-bg: #244e70;
+    --bs-table-color: #fff;
+    --bs-table-border-color: #244e70;
+}
+
+.modal-dialog,
+.modal-dialog.modal-sm,
+.modal-dialog.modal-lg {
+    width: calc(100% - 1rem);
+    max-width: 600px;
+}
+
+.modal-content {
+    height: min(35rem, calc(100vh - 2rem));
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 16px 48px rgb(0 0 0 / 20%);
+}
+
+.modal-header {
+    background-color: #edf4f9;
+    border-bottom-color: var(--bs-border-color);
+}
+
+.modal-title {
+    color: var(--page-navy);
+}
+
+.modal-body {
+    overflow-y: auto;
+}
+
+.modal-body img {
+    display: block;
+    margin-inline: auto;
+}
+
+.modal.fade {
+    transition: opacity 0.42s ease;
+}
+
+.modal.fade .modal-dialog {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(24px) scale(0.9);
+    transform-origin: center;
+    transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.32s ease,
+        filter 0.32s ease;
+    will-change: transform, opacity, filter;
+}
+
+.modal.show .modal-dialog {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal.fade,
+    .modal.fade .modal-dialog {
+        transition: none;
+    }
+}
+
+a {
+    color: #286b9d;
+}
+
+a:hover {
+    color: #174b73;
+}
+
+footer {
+    color: var(--bs-secondary-color);
+}
+
+@media (max-width: 575.98px) {
+    main > section {
+        padding: 1rem;
+    }
+
+    #about img {
+        max-width: 200px;
+    }
+}
+/* dark.css 也加入相同設定，放在檔案最底部 */
+.modal.fade {
+    transition: opacity 0.35s ease !important;
+}
+
+.modal.fade .modal-dialog {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(24px) scale(0.88) !important;
+    transform-origin: center;
+    transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.32s ease,
+        filter 0.32s ease !important;
+    will-change: transform, opacity, filter;
+}
+
+.modal.show .modal-dialog {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal.fade,
+    .modal.fade .modal-dialog {
+        transition: none !important;
+    }
+}

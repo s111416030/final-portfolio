@@ -1,0 +1,249 @@
+:root {
+    color-scheme: dark;
+    --bs-body-color: #e0e8ef;
+    --bs-body-color-rgb: 224, 232, 239;
+    --bs-body-bg: #121a23;
+    --bs-body-bg-rgb: 18, 26, 35;
+    --bs-emphasis-color: #fff;
+    --bs-secondary-color: #aab9c7;
+    --bs-secondary-bg: #263442;
+    --bs-tertiary-bg: #1b2733;
+    --bs-border-color: #354656;
+    --bs-light-rgb: 35, 49, 63;
+    --bs-dark-rgb: 14, 26, 38;
+    --page-accent: #78b9e8;
+    --page-navy: #0e1a26;
+    --page-shadow: 0 8px 28px rgb(0 0 0 / 22%);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    line-height: 1.75;
+}
+
+.navbar.bg-dark {
+    background-color: #0b141e !important;
+    border-bottom: 1px solid #2b3b4a;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.nav-link {
+    color: #d5e1eb;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: #8ecbfa !important;
+}
+
+main.container {
+    max-width: 1080px;
+}
+
+main > section {
+    padding: 1.5rem;
+    background-color: #1b2733;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1rem;
+    box-shadow: var(--page-shadow);
+}
+
+section h1,
+section h2 {
+    color: #acd9f7;
+}
+
+section > h2 {
+    padding-left: 0.75rem;
+    border-left: 5px solid var(--page-accent);
+}
+
+#about img {
+    border: 5px solid #263442;
+    box-shadow: var(--page-shadow);
+}
+
+.card {
+    height: 100%;
+    color: var(--bs-body-color);
+    background-color: #23313f;
+    border-color: var(--bs-border-color);
+    border-radius: 0.85rem;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 14%);
+}
+
+#portfolio .card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#portfolio .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--page-shadow);
+}
+
+#portfolio .card button {
+    color: var(--bs-body-color) !important;
+    border-radius: inherit;
+}
+
+#portfolio .text-body-secondary {
+    color: #aab9c7 !important;
+}
+
+#interestCarousel {
+    overflow: hidden;
+    color: var(--bs-body-color);
+    background-color: #23313f !important;
+    border: 1px solid var(--bs-border-color);
+}
+
+#interestCarousel .carousel-item button {
+    min-height: 180px;
+    color: var(--bs-body-color) !important;
+    white-space: normal;
+}
+
+#interestCarousel .carousel-control-prev-icon,
+#interestCarousel .carousel-control-next-icon {
+    filter: none;
+}
+
+#interestCarousel .carousel-indicators [data-bs-target] {
+    background-color: #e0e8ef;
+}
+
+.table {
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-bg: #1b2733;
+    --bs-table-border-color: var(--bs-border-color);
+    --bs-table-striped-color: var(--bs-body-color);
+    --bs-table-striped-bg: #23313f;
+}
+
+.table-dark {
+    --bs-table-bg: #0e1a26;
+    --bs-table-color: #eaf4fc;
+    --bs-table-border-color: #354656;
+}
+
+.modal-dialog,
+.modal-dialog.modal-sm,
+.modal-dialog.modal-lg {
+    width: calc(100% - 1rem);
+    max-width: 600px;
+}
+
+.modal-content {
+    height: min(35rem, calc(100vh - 2rem));
+}
+
+.modal-body {
+    overflow-y: auto;
+}
+
+.modal.fade .modal-dialog {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(20px) scale(0.9);
+    transform-origin: center;
+    transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.32s ease,
+        filter 0.32s ease;
+    will-change: transform, opacity, filter;
+}
+
+.modal.show .modal-dialog {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal.fade .modal-dialog {
+        transition: none;
+    }
+}
+
+.modal-content {
+    color: var(--bs-body-color);
+    background-color: #1b2733;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1rem;
+    box-shadow: 0 16px 48px rgb(0 0 0 / 45%);
+}
+
+.modal-header {
+    background-color: #23313f;
+    border-bottom-color: var(--bs-border-color);
+}
+
+.modal-title {
+    color: #acd9f7;
+}
+
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+a {
+    color: #8ecbfa;
+}
+
+a:hover {
+    color: #c0e5ff;
+}
+
+footer {
+    color: var(--bs-secondary-color);
+    border-color: var(--bs-border-color) !important;
+}
+
+@media (max-width: 575.98px) {
+    main > section {
+        padding: 1rem;
+    }
+
+    #about img {
+        max-width: 200px;
+    }
+}
+/* dark.css 也加入相同設定，放在檔案最底部 */
+.modal.fade {
+    transition: opacity 0.35s ease !important;
+}
+
+.modal.fade .modal-dialog {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(24px) scale(0.88) !important;
+    transform-origin: center;
+    transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.32s ease,
+        filter 0.32s ease !important;
+    will-change: transform, opacity, filter;
+}
+
+.modal.show .modal-dialog {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal.fade,
+    .modal.fade .modal-dialog {
+        transition: none !important;
+    }
+}

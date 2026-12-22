@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./media/self.png">
+    <title>陳亮瑜74｜個人作品集</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+    <link id="themeStylesheet" rel="stylesheet" href="./css/light.css">
+    <script>
+        (() => {
+            let theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+
+            try {
+                const savedTheme = localStorage.getItem("site-theme");
+                if (savedTheme === "light" || savedTheme === "dark") {
+                    theme = savedTheme;
+                }
+            } catch {
+                // 無法使用 localStorage 時，使用系統主題。
+            }
+
+            document.getElementById("themeStylesheet").href = `./css/${theme}.css`;
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">陳亮瑜的個人作品集</a>
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="切換導覽選單">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">關於我</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">學經歷</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">作品集</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">技能</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reflection">學習心得</a></li>
+                </ul>
+                <button id="themeToggle"
+                        class="btn btn-outline-light btn-sm ms-lg-3 mt-2 mt-lg-0"
+                        type="button"
+                        aria-pressed="false">
+                    切換深色模式
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <section id="about" class="mb-5">
+            <h1 class="mb-3">關於我</h1>
+            <div class="row align-items-center g-4">
+                <div class="col-md-4 text-center">
+                    <img
+                        src="./media/self.png"
+                        class="img-fluid rounded-circle"
+                        alt="陳亮瑜的個人照片">
+                </div>
+
+                <div class="col-md-8">
+                    <h2>陳亮瑜</h2>
+                    <p>嗨大家好，我是陳亮瑜！歡迎來到我的個人作品集。我想透過這個網站，和大家分享我的學習經歷、課堂作品，以及生活中的興趣。</p>
+                    <p>我喜歡看動畫、聽音樂和玩遊戲，也會在這裡分享喜歡的事物與創作成果，希望你能從中認識我！</p>
+
+                    <h2 class="h4 mt-4 mb-3">我的興趣</h2>
+                    <div id="interestCarousel" class="carousel carousel-dark slide bg-light rounded">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#interestCarousel" data-bs-slide-to="0"
+                                    class="active" aria-current="true" aria-label="動畫"></button>
+                            <button type="button" data-bs-target="#interestCarousel" data-bs-slide-to="1"
+                                    aria-label="音樂"></button>
+                            <button type="button" data-bs-target="#interestCarousel" data-bs-slide-to="2"
+                                    aria-label="遊戲"></button>
+                        </div>
+
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <button type="button"
+                                        class="btn btn-link text-decoration-none text-body w-100 p-5"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#animationModal">
+                                    <h3 class="h5">動畫</h3>
+                                    <p class="mb-2">我喜歡看動畫，也想和大家分享喜歡的作品與觀後感。</p>
+                                    <span class="small text-primary">點擊查看推薦作品</span>
+                                </button>
+                            </div>
+                            <div class="carousel-item">
+                                <button type="button"
+                                        class="btn btn-link text-decoration-none text-body w-100 p-5"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#musicModal">
+                                    <h3 class="h5">音樂</h3>
+                                    <p class="mb-2">我喜歡音樂，也樂於探索不同的音樂作品與創作方式。</p>
+                                    <span class="small text-primary">點擊查看推薦作品</span>
+                                </button>
+                            </div>
+                            <div class="carousel-item">
+                                <button type="button"
+                                        class="btn btn-link text-decoration-none text-body w-100 p-5"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#gameModal">
+                                    <h3 class="h5">遊戲</h3>
+                                    <p class="mb-2">我喜歡玩遊戲，也想和大家分享遊戲中的樂趣。</p>
+                                    <span class="small text-primary">點擊查看推薦作品</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button class="carousel-control-prev" type="button"
+                                data-bs-target="#interestCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">上一項興趣</span>
+                        </button>
+                        <button class="carousel-control-next" type="button"
+                                data-bs-target="#interestCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">下一項興趣</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="mb-5">
+            <h2 class="mb-3">學經歷</h2>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">時間</th>
+                            <th scope="col">學校或經歷</th>
+                            <th scope="col">內容</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2022–2025</td>
+                            <td>師大附中</td>
+                            <td>高中學習經歷</td>
+                        </tr>
+                        <tr>
+                            <td>2025–迄今</td>
+                            <td>國立臺北教育大學</td>
+                            <td>大學學習經歷</td>
+                        </tr>
+                        <tr>
+                            <td>持續參與</td>
+                            <td>管樂活動</td>
+                            <td>參與音樂相關活動，累積團隊合作經驗</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="portfolio" class="mb-5">
+            <h2 class="mb-3">個人作品集</h2>
+
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-4">
+                    <article class="card h-100">
+                        <button class="card-body text-start text-body border-0 bg-transparent w-100"
+                                type="button"
+                                data-bs-toggle="modal"
+                                data-bs-target="#workModal1">
+                            <h3 class="card-title h5">《我的礁島想像》</h3>
+                            <p class="card-text">使用 Gemini Nano Banana 生成創意圖像。</p>
+                            <small class="text-body-secondary">09/22｜點擊查看詳細資訊</small>
+                        </button>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <article class="card h-100">
+                        <button class="card-body text-start text-body border-0 bg-transparent w-100"
+                                type="button"
+                                data-bs-toggle="modal"
+                                data-bs-target="#workModal2">
+                            <h3 class="card-title h5">從 AI 商品到廣告文案</h3>
+                            <p class="card-text">展示商品圖像與廣告文案。</p>
+                            <small class="text-body-secondary">09/29｜點擊查看詳細資訊</small>
+                        </button>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <article class="card h-100">
+                        <button class="card-body text-start text-body border-0 bg-transparent w-100"
+                                type="button"
+                                data-bs-toggle="modal"
+                                data-bs-target="#workModal3">
+                            <h3 class="card-title h5">Google Lyria 3.5 生成式音樂</h3>
+                            <p class="card-text">分享生成式音樂作品。</p>
+                            <small class="text-body-secondary">10/06｜點擊查看詳細資訊</small>
+                        </button>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <article class="card h-100">
+                        <button class="card-body text-start text-body border-0 bg-transparent w-100"
+                                type="button"
+                                data-bs-toggle="modal"
+                                data-bs-target="#workModal4">
+                            <h3 class="card-title h5">Suno AI 音樂創作</h3>
+                            <p class="card-text">展示音樂作品</p>
+                            <small class="text-body-secondary">10/13｜點擊查看詳細資訊</small>
+                        </button>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <article class="card h-100">
+                        <button class="card-body text-start text-body border-0 bg-transparent w-100"
+                                type="button"
+                                data-bs-toggle="modal"
+                                data-bs-target="#workModal5">
+                            <h3 class="card-title h5">電視劇片段翻拍</h3>
+                            <p class="card-text">整合作品成果與製作過程。</p>
+                            <small class="text-body-secondary">期中專案｜點擊查看詳細資訊</small>
+                        </button>
+                    </article>
+                </div>
+            </div>
+
+            <!-- 作品詳細資訊彈出視窗 -->
+            <div class="modal fade" id="workModal1" tabindex="-1" aria-labelledby="workModalLabel1" aria-hidden="true">
+                <div class="modal-dialog modal-sm modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 class="modal-title fs-5" id="workModalLabel1">《我的礁島想像》</h3>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                        </div>
+                        <div class="modal-body">
+                            <img src="./media/island.png"
+                                 class="img-fluid rounded mb-3"
+                                 alt="我的礁島想像作品">
+
+                            <p><strong>日期：</strong>09/22</p>
+                            <p><strong>使用工具：</strong>Gemini Nano Banana</p>
+                            <p class="mb-0">
+                                <a href="https://docs.google.com/presentation/d/14Vo0THHYTm0eyvaLF-FkzirbdER6obY5/edit?usp=sharing&amp;ouid=117559237913358783177&amp;rtpof=true&amp;sd=true"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    開啟作品簡報
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="workModal2" tabindex="-1" aria-labelledby="workModalLabel2" aria-hidden="true">
+                <div class="modal-dialog modal-sm modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 class="modal-title fs-5" id="workModalLabel2">從 AI 商品到廣告文案</h3>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p><strong>日期：</strong>09/29</p>
+                            <p><strong>作品內容：</strong>AI 商品圖像與廣告文案</p>
+
+                            <img src="./media/NOVA.png"
+                                 class="img-fluid rounded mb-3"
+                                 alt="NOVA AI 商品作品">
+
+                            <p class="mb-0">
+                                <a href="https://docs.google.com/presentation/d/1BTd_AXUPuNl8X72koS_YNsLKp1gWPcvX/edit?usp=sharing&amp;ouid=117559237913358783177&amp;rtpof=true&amp;sd=true"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    開啟 AI 商品作品簡報
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="workModal3" tabindex="-1" aria-labelledby="workModalLabel3" aria-hidden="true">
+                <div class="modal-dialog modal-sm modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 class="modal-title fs-5" id="workModalLabel3">Google Lyria 3.5 生成式音樂</h3>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p><strong>日期：</strong>10/06</p>
+                            <p><strong>使用工具：</strong>Google Lyria 3.5</p>
+                            <audio class="w-100" controls preload="metadata">
+                                <source src="./media/google_lyria.mp3" type="audio/mpeg">
+                                您的瀏覽器不支援音訊播放。
+                            </audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="workModal4" tabindex="-1" aria-labelledby="workModalLabel4" aria-hidden="true">
+                <div class="modal-dialog modal-sm modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 class="modal-title fs-5" id="workModalLabel4">Suno AI 音樂創作</h3>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p><strong>日期：</strong>10/13</p>
+                            <p><strong>使用工具：</strong>Suno AI</p>
+                            <audio class="w-100" controls preload="metadata">
+                                <source src="./media/suno.mp3" type="audio/mpeg">
+                                您的瀏覽器不支援音訊播放。
+                            </audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="workModal5" tabindex="-1" aria-labelledby="workModalLabel5" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 class="modal-title fs-5" id="workModalLabel5">電視劇片段翻拍</h3>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p><strong>專案：</strong>電視劇片段翻拍</p>
+
+                            <div class="ratio ratio-16x9 mb-3">
+                                <iframe
+                                    src="https://www.youtube.com/embed/6JKL5_yorqA?si=JLC7RR6XHSn-YdfS"
+                                    title="YouTube video player"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+
+                            <a href="https://canva.link/2y7d1zbjsln9u6a"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                開啟期中專案簡報
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="mb-5">
+            <h2 class="mb-3">個人技能展示</h2>
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">簡單程式碼</h3>
+                            <p class="card-text mb-0">具備 HTML、CSS 與 Bootstrap 的基礎使用經驗。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">單簧管</h3>
+                            <p class="card-text mb-0">學習並演奏單簧管，參與管樂相關活動。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">AI 創作</h3>
+                            <p class="card-text mb-0">使用 AI 工具進行圖像與音樂創作。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reflection" class="mb-5">
+            <h2 class="mb-3">多媒體概論學習心得</h2>
+            <div class="card">
+                <div class="card-body">
+                    <p>
+                        透過這學期個人作品集裡的五項實作，
+                        我在這門「多媒體概論」課程中，從基礎的視覺、文案與音訊創作，一步步走向完整的影音翻拍與跨媒介整合。
+                    </p>
+                    <p>
+                       在課程前半段，我們從靜態視覺與文案開始，透過 《我的礁島想像》 練習運用 Gemini Nano Banana 生成創意圖像，並完成「星潮礁島」的概念設計；
+                       接著在 「從 AI 商品到廣告文案」 中，更進一步把視覺生成與行銷文字結合，體會到好的多媒體作品不只是畫面吸睛，
+                       更需要精準的提示詞（Prompt）控制與清楚的訊息傳達。
+                       隨後進入音訊領域，我分別體驗了 Google Lyria 3.5 生成式音樂 與 Suno AI 音樂創作，
+                       嘗試透過細緻的結構時間軸與樂器限制，打造 200 BPM 的純器樂硬核節奏遊戲風格曲目，
+                       這讓我對節奏編排、音色搭配與音樂氛圍有了更具體的掌控感。
+                    </p>
+                    <p >
+                        而整學期最具挑戰性、也收穫最大的，則是期中專案的 「電視劇片段翻拍」。
+                        從 AI 輔助創作回到真實的團隊拍攝與後製，我們必須親自面對拍攝場地、道具準備與環境收音音量控制等實務問題，
+                        再將拍攝成果與製作過程整理成完整的 Canva 簡報。這個過程讓我深刻體會到，理論與實作之間存在不少細節落差，
+                        團隊分工與臨場調整往往是決定成品品質的關鍵。
+                    </p>
+                    <p>
+                        回顧整個學期，從單純使用生成式 AI 產出圖像、文案與音樂，到親手整合拍攝剪輯與視覺簡報，
+                        我不僅熟悉了多元的數位創作工具，也建立了更有系統的企劃與問題解決思維。
+                        未來無論是繼續製作個人網頁作品集，或是投入其他多媒體與互動設計專案，
+                        這學期累積的實作經驗與審美判斷都會是非常實用的基礎。
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container py-4 border-top">
+        <p>聯絡方式：<a href="">Facebook</a></p>
+        <p class="mb-0"><time datetime="2026-11-24">最後更新日期：2026/12/22</time></p>
+    </footer>
+
+    <div class="modal fade" id="animationModal" tabindex="-1"
+         aria-labelledby="animationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="animationModalLabel">動畫推薦</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>推薦作品：</strong>《Fate/strange Fake》</p>
+                    <p>成田良悟執筆的《Fate》系列外傳，描述在美國西部城市史諾菲爾德上演的「偽聖杯戰爭」。</p>
+
+                    <div class="ratio ratio-16x9">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/8DhlJv90mqk?si=M3sAdQGeXeO3SMLH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="musicModal" tabindex="-1"
+         aria-labelledby="musicModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="musicModalLabel">音樂推薦</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>音樂推薦一</strong></p>
+                    <iframe
+                        title="Spotify 音樂推薦一"
+                        src="https://open.spotify.com/embed/track/5g7WLWOwspQqTnqVZv0XQ8?utm_source=generator"
+                        width="100%"
+                        height="152"
+                        style="border: 0; border-radius: 12px;"
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy">
+                    </iframe>
+
+                    <p class="mt-3"><strong>音樂推薦二</strong></p>
+                    <iframe
+                        title="Spotify 音樂推薦二"
+                        src="https://open.spotify.com/embed/track/7JBiwb9t4Z7zdFwVPfYgYY?utm_source=generator"
+                        width="100%"
+                        height="152"
+                        style="border: 0; border-radius: 12px;"
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="gameModal" tabindex="-1"
+         aria-labelledby="gameModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="gameModalLabel">星穹鐵道</h2>
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal" aria-label="關閉"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>推薦作品：</strong>《崩壞：星穹鐵道》</p>
+                    <div class="ratio ratio-16x9">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/9Sv425w89tk?si=KnBhNrR3iojEqxyP" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous"></script>
+
+    <script>
+        const themeLink = document.getElementById("themeStylesheet");
+        const themeButton = document.getElementById("themeToggle");
+
+        function setTheme(theme, save = false) {
+            themeLink.href = `./css/${theme}.css`;
+            document.documentElement.dataset.theme = theme;
+
+            const isDark = theme === "dark";
+            themeButton.textContent = isDark ? "切換淺色模式" : "切換深色模式";
+            themeButton.setAttribute("aria-pressed", String(isDark));
+
+            if (save) {
+                try {
+                    localStorage.setItem("site-theme", theme);
+                } catch {
+                    // 無法儲存時仍可在目前頁面切換。
+                }
+            }
+        }
+
+        setTheme(document.documentElement.dataset.theme || "light");
+
+        themeButton.addEventListener("click", () => {
+            const currentTheme = document.documentElement.dataset.theme;
+            setTheme(currentTheme === "dark" ? "light" : "dark", true);
+        });
+    </script>
+</body>
+</html>
